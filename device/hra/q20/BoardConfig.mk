@@ -52,17 +52,19 @@ TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 buildvariant=user
 BOARD_KERNEL_BASE := 0x40000000
 BOARD_KERNEL_PAGESIZE := 2048
+# Match stock boot header security patch level (2025-12)
+PLATFORM_SECURITY_PATCH := 2025-12-05
 BOARD_BOOT_HEADER_VERSION := 2
 BOARD_KERNEL_OFFSET := 0x00080000
 BOARD_RAMDISK_OFFSET := 0x15000000
 BOARD_KERNEL_TAGS_OFFSET := 0x14000000
-BOARD_DTB_OFFSET := 0x54000000
+BOARD_DTB_OFFSET := 0x14000000
 BOARD_MKBOOTIMG_ARGS := --header_version 2 \
     --kernel_offset 0x00080000 \
     --ramdisk_offset 0x15000000 \
     --tags_offset 0x14000000 \
     --dtb $(DEVICE_PATH)/prebuilt/dtbo \
-    --dtb_offset 0x54000000
+    --dtb_offset 0x14000000
 
 # Partition sizes (boot_a is 32 MB on this device)
 BOARD_BOOTIMAGE_PARTITION_SIZE := 33554432
