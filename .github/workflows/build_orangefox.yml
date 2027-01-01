@@ -42,7 +42,8 @@ jobs:
         run: |
           git clone --depth=1 https://gitlab.com/OrangeFox/sync.git of_sync
           export PATH="$HOME/bin:$PATH"
-          bash ./of_sync/legacy/orangefox_sync_legacy.sh --branch 11.0 --path "$GITHUB_WORKSPACE/fox_11.0"
+          cd of_sync/legacy
+          bash ./orangefox_sync_legacy.sh --branch 11.0 --path "$GITHUB_WORKSPACE/fox_11.0"
 
       - name: Install Q20 device tree
         run: |
