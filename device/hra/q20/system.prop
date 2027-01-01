@@ -1,0 +1,7 @@
+# Recovery system properties for HuaRuiAn Q20 / PF135
+ro.board.platform=mt6771
+ro.product.board=tb8788p1_64_bsp
+ro.boot.dynamic_partitions=true
+ro.adb.secure=0
+ro.debuggable=1
+persist.sys.usb.config=adb
