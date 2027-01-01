@@ -53,7 +53,9 @@ jobs:
         run: |
           cd "$GITHUB_WORKSPACE/fox_11.0"
           export PATH="$HOME/bin:$PATH"
+          set +e
           source build/envsetup.sh
+          set -e
           lunch twrp_q20-eng
           mka -j3 bootimage
 
