@@ -11,16 +11,14 @@ jobs:
       - name: Checkout device tree
         uses: actions/checkout@v4
 
-      - name: Free disk space and enable swap
-        uses: easimon/maximize-build-space@master
-        with:
-          root-reserve-mb: 2048
-          swap-size-mb: 8192
-          remove-dotnet: 'true'
-          remove-android: 'true'
-          remove-haskell: 'true'
-          remove-codeql: 'true'
-          remove-docker-images: 'true'
+      - name: Enable extra swap
+        run: |
+          sudo fallocate -l 8G /swapfile-extra
+          sudo chmod 600 /swapfile-extra
+          sudo mkswap /swapfile-extra
+          sudo swapon /swapfile-extra
+          free -m
+          df -h /
 
       - name: Install build dependencies
         run: |
