@@ -117,3 +117,6 @@ TARGET_USES_MKE2FS := true
 TW_INCLUDE_RESETPROP := true
 TW_INCLUDE_LIBRESETPROP := true
 RECOVERY_SDCARD_ON_DATA := true
+
+# Vendor image output path
+TARGET_COPY_OUT_VENDOR := vendor
