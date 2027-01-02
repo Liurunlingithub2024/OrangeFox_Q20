@@ -104,12 +104,12 @@ TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_DEVICE_VERSION := Q20
 
 # TWRP / OrangeFox feature flags
-TW_EXTRA_LANGUAGES := true
+TW_EXTRA_LANGUAGES := false
 TW_DEFAULT_LANGUAGE := zh_CN
 TW_USE_TOOLBOX := true
-TW_INCLUDE_NTFS_3G := true
-TW_INCLUDE_FUSE_EXFAT := true
-TW_INCLUDE_FUSE_NTFS := true
+TW_INCLUDE_NTFS_3G := false
+TW_INCLUDE_FUSE_EXFAT := false
+TW_INCLUDE_FUSE_NTFS := false
 TW_EXCLUDE_SUPERSU := true
 TW_EXCLUDE_TWRPAPP := true
 TW_EXCLUDE_MTP := true
@@ -122,3 +122,6 @@ RECOVERY_SDCARD_ON_DATA := true
 
 # Vendor image output path
 TARGET_COPY_OUT_VENDOR := vendor
+
+# Enable /data metadata encryption + FBE decryption
+TW_INCLUDE_CRYPTO := true
